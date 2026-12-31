@@ -1,17 +1,18 @@
 {
-  "name": "rixz-marketplace",
-  "version": "1.0.0",
-  "type": "module",
-  "main": "index.js",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=20" },
+  "name": "rixz-market",
+  "version": "2.0.0",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
-    "@supabase/supabase-js": "^2.45.0",
-    "cookie-parser": "^1.4.7",
-    "dotenv": "^16.4.5",
-    "express": "^5.1.0",
-    "multer": "^2.0.2",
-    "nodemailer": "^7.0.0",
-    "ws": "^8.18.0"
+    "@supabase/server": "^1.10.0",
+    "@supabase/supabase-js": "^2.90.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
   }
 }
