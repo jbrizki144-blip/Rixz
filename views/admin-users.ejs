@@ -1,0 +1,2 @@
+<%- include("partials/header", {title}) %><section class="page-heading"><div class="eyebrow">ADMIN / ACCOUNTS</div><h1>Data <span>Pengguna.</span></h1></section><div class="table-wrap"><table><thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Bergabung</th></tr></thead><tbody><% users.forEach(u=>{ %><tr><td><b><%= u.name %></b></td><td><%= u.email %></td><td><%= u.role %></td><td><%= u.created_at %></td></tr><% }) %></tbody></table></div>
+<%- include("partials/footer") %>

@@ -1,0 +1,7 @@
+<%- include("partials/header", {title}) %>
+<div class="breadcrumb"><a href="/">Home</a> / <a href="/products">Produk</a> / <%= product.name %></div>
+<section class="detail-layout">
+  <div class="detail-art art-2"><% if(product.image_file){ %><img src="/uploads/<%= product.image_file %>" alt="<%= product.name %>"><% }else{ %><span class="art-symbol">✦</span><span class="art-label">XRIXZ DIGITAL</span><% } %></div>
+  <div class="detail-copy"><span class="category"><%= product.category %></span><h1><%= product.name %></h1><p><%= product.description %></p><div class="detail-price"><%= money(product.price) %></div><% if(user){ %><form action="/cart/add/<%= product.id %>" method="post"><button class="button primary wide">Tambah ke Keranjang ↗</button></form><% }else{ %><a class="button primary wide" href="/login">Login untuk membeli ↗</a><% } %><div class="secure-note">◈ Pembayaran manual · Verifikasi admin · File digital</div></div>
+</section>
+<%- include("partials/footer") %>

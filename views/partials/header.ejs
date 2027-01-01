@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b16">
+  <title><%= title %> · <%= storeName %></title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-mark">X</span><span><b>XRIXZ</b><small>DIGITAL MARKETPLACE</small></span></a>
+  <nav>
+    <a href="/products">Produk</a>
+    <% if (user) { %>
+      <a href="/cart">Keranjang</a><a href="/orders">Pesanan</a>
+      <% if (user.role === "admin") { %><a href="/admin">Admin</a><% } %>
+      <span class="nav-user"><%= user.name %></span>
+      <form action="/logout" method="post" class="inline"><button class="nav-button">Keluar</button></form>
+    <% } else { %>
+      <a href="/login">Login</a><a class="nav-cta" href="/register">Daftar</a>
+    <% } %>
+  </nav>
+</header>
+<main class="container">
+  <% if (flash) { %><div class="flash <%= flash.type %>"><%= flash.message %></div><% } %>

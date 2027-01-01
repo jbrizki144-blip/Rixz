@@ -1,0 +1,8 @@
+<%- include("partials/header", {title}) %>
+<section class="page-heading"><div class="eyebrow">EXPLORE THE COLLECTION</div><h1>Semua <span>Produk.</span></h1><p>Temukan aset digital untuk kebutuhan project kamu.</p></section>
+<form class="filter-bar" method="get" action="/products"><input name="q" value="<%= q %>" placeholder="Cari produk digital..."><select name="category"><option value="">Semua kategori</option><% categories.forEach(c => { %><option value="<%= c.category %>" <%= category===c.category?'selected':'' %>><%= c.category %></option><% }) %></select><button class="button primary">Cari</button></form>
+<div class="product-grid">
+<% products.forEach((p,i) => { %><article class="product-card"><a class="product-art art-<%= i%4 %>" href="/products/<%= p.id %>"><% if(p.image_file){ %><img src="/uploads/<%= p.image_file %>" alt="<%= p.name %>"><% }else{ %><span class="art-symbol"><%= ["⌘","◇","✦","◈"][i%4] %></span><span class="art-label">XRIXZ DIGITAL</span><% } %></a><div class="product-info"><span class="category"><%= p.category %></span><h3><a href="/products/<%= p.id %>"><%= p.name %></a></h3><div class="product-bottom"><b><%= money(p.price) %></b><a href="/products/<%= p.id %>" class="round-arrow">↗</a></div></div></article><% }) %>
+</div>
+<% if(!products.length){ %><div class="empty">Produk tidak ditemukan.</div><% } %>
+<%- include("partials/footer") %>

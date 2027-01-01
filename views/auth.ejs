@@ -1,0 +1,9 @@
+<%- include("partials/header", {title}) %>
+<section class="auth-wrap"><div class="auth-card"><div class="eyebrow">XRIXZ ACCOUNT</div><h1><%= mode==="login"?"Welcome back.":"Create account." %></h1><p><%= mode==="login"?"Masuk untuk melanjutkan belanja.":"Daftar untuk mulai menjelajahi produk digital." %></p>
+<form method="post" action="/<%= mode %>" class="form-stack">
+<% if(mode==="register"){ %><label>Nama lengkap<input name="name" required minlength="2" placeholder="Nama kamu"></label><% } %>
+<label>Email<input type="email" name="email" required placeholder="nama@email.com"></label>
+<label>Password<input type="password" name="password" required minlength="8" placeholder="Minimal 8 karakter"></label>
+<button class="button primary wide"><%= mode==="login"?"Login":"Buat akun" %> ↗</button></form>
+<div class="auth-switch"><%= mode==="login"?"Belum punya akun?":"Sudah punya akun?" %> <a href="/<%= mode==="login"?"register":"login" %>"><%= mode==="login"?"Daftar":"Login" %></a></div></div></section>
+<%- include("partials/footer") %>
